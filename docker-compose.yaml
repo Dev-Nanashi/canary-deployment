@@ -1,0 +1,23 @@
+version: "3"
+
+services:
+  nginx-canary:
+    build: ./nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - app-v1
+      - app-v2
+    networks:
+      - webnet
+  app-v1:
+    build: ./app_v1
+    networks:
+      - webnet
+  app-v2:
+    build: ./app_v2
+    networks:
+      - webnet
+networks:
+  webnet:
+    driver: bridge
